@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple responsive to-do list with browser storage.">
+  <title>TaskFlow | To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">YOUR DAILY SPACE</p>
+        <h1>Task<span>Flow</span></h1>
+        <p class="subtitle">A little progress every day adds up.</p>
+      </div>
+      <div class="date-card" aria-label="Today's date">
+        <span class="date-label">TODAY</span>
+        <strong id="todayDate">Your day</strong>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <div><strong id="totalCount">0</strong><span>Total tasks</span></div>
+      <div><strong id="activeCount">0</strong><span>Remaining</span></div>
+      <div><strong id="completedCount">0</strong><span>Completed</span></div>
+    </section>
+
+    <section class="task-panel" aria-labelledby="listTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">MAKE IT HAPPEN</p>
+          <h2 id="listTitle">My tasks</h2>
+        </div>
+        <span class="saved-label"><span class="saved-dot"></span> Saved on this device</span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <label class="visually-hidden" for="taskInput">Enter a task</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit" class="add-button">+ Add task</button>
+      </form>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button type="button" id="clearCompleted" class="clear-button">Clear completed</button>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-label="Your tasks"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h3>No tasks here yet</h3>
+        <p>Add a task above and take the first step.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Your tasks are stored locally in this browser using LocalStorage.</p>
+      <p>Built with HTML, CSS & JavaScript.</p>
+    </footer>
+  </main>
+</body>
+</html>
